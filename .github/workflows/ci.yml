@@ -1,0 +1,44 @@
+# Runs on every push and pull request: lint, format, types, offline tests and build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read # the workflow can only read the repository
+
+concurrency: # a newer push to the same branch cancels the older run
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24] # supported Node.js versions (package.json engines: >=22)
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install exact locked dependencies
+        run: npm ci # fails if package-lock.json is out of date with package.json
+
+      - name: Lint and format
+        run: npm run lint
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Tests (offline)
+        run: npm test
+
+      - name: Build
+        run: npm run build
