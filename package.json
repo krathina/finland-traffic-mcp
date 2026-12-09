@@ -1,0 +1,49 @@
+{
+  "name": "finland-traffic-mcp",
+  "version": "0.0.0",
+  "description": "MCP server for live Finnish road traffic: compares routes with Fintraffic Digitraffic data, road weather and incidents",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "finland",
+    "traffic",
+    "digitraffic",
+    "fintraffic",
+    "road-weather"
+  ],
+  "license": "MIT",
+  "author": "krathina",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krathina/finland-traffic-mcp.git"
+  },
+  "homepage": "https://github.com/krathina/finland-traffic-mcp#readme",
+  "bugs": "https://github.com/krathina/finland-traffic-mcp/issues",
+  "type": "module",
+  "bin": {
+    "finland-traffic-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
