@@ -23,3 +23,18 @@ from the public Valhalla router (decoded to GeoJSON LineStrings). Route data © 
 |---|---|
 | A | Turunväylä → Kehä I → Länsiväylä |
 | B | Turunväylä → Huopalahdentie |
+
+## routing/
+
+Recorded on 2026-12-09 for the same trip (Espoon keskus → Helsinki centre). Route data © OpenStreetMap
+contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+| File | Source | Trimmed to |
+|---|---|---|
+| `valhalla-espoo-helsinki.json` | Public Valhalla server, `/route` with `alternates` | Unchanged (best route plus one alternative) |
+| `osrm-espoo-helsinki.json` | Public OSRM server, `/route/v1/driving` with steps and GeoJSON | Step `intersections` and waypoint `hint`s removed |
+
+## geocoding/
+
+`nominatim-espoon-keskus.json` and `nominatim-kamppi.json`: Nominatim `/search` results (Finland only, one result),
+recorded on 2026-12-11. Data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
